@@ -1,0 +1,18 @@
+[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
+Last Updated: 2026-12-13
+Topic: Hostel & Campus Facilities at BGSBU, Rajouri
+
+Q: Is hostel accommodation available at BGSBU?
+A: (Sample) Yes, separate hostel facilities are available on campus for boys and girls, subject to seat availability and merit/distance criteria.
+
+Q: What is the hostel fee?
+A: (Sample dummy figure) Approximately Rs. 12,000 to Rs. 18,000 per year for accommodation. Mess charges are billed separately based on actual monthly expenses.
+
+Q: What facilities are provided in the hostel?
+A: (Sample) Basic facilities typically include furnished rooms, mess/dining hall, drinking water, electricity backup, reading room, and campus security.
+
+Q: How do I apply for a hostel seat?
+A: (Sample) After confirming admission, students can submit the hostel application form to the Provost / Warden office along with their admission receipt and ID proof.
+
+Q: Does the campus have a library?
+A: (Sample) Yes, the university has a Central Library providing textbooks, reference books, journals, and study spaces for students and faculty.

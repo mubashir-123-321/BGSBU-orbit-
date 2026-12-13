@@ -1,0 +1,18 @@
+[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
+Last Updated: 2026-12-13
+Topic: Examinations & Notices (Sample / Dummy Data)
+
+Q: When are semester exams held?
+A: (Sample) Odd semester examinations are generally held around December–January and even semester examinations around May–June. Check the official date sheet on https://www.bgsbu.ac.in.
+
+Q: Where can I check exam results and date sheets?
+A: (Sample) Official date sheets, exam notifications, and results are published on the Examination section of the official university website: https://www.bgsbu.ac.in.
+
+Q: What is the minimum attendance requirement to appear in exams?
+A: (Sample) Students are generally required to maintain at least 75% attendance in each subject to be eligible to appear in end-semester examinations, as per university regulations.
+
+Q: How do I apply for re-evaluation or backlog exams?
+A: (Sample) Students can submit the re-evaluation or backlog examination form within the deadline announced by the Controller of Examinations notice on the university website.
+
+Q: Where are the latest notices posted?
+A: (Sample) All official academic, admission, hostel, and examination notices are published on the Notice Board / Updates section of https://www.bgsbu.ac.in.

@@ -1,0 +1,23 @@
+[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
+Last Updated: 2026-12-13
+Topic: Fee Structure (Sample / Dummy Figures Only)
+
+IMPORTANT: The amounts below are DUMMY numbers for hackathon testing only. Replace them with the official fee notification from https://www.bgsbu.ac.in before real use.
+
+Q: What is the fee for B.Tech?
+A: (Sample) Approximately Rs. 45,000 to Rs. 55,000 per semester (tuition + academic charges). Examination and hostel fees are separate.
+
+Q: What is the fee for MBA?
+A: (Sample) Approximately Rs. 35,000 to Rs. 45,000 per semester (tuition + academic charges). Examination and hostel fees are separate.
+
+Q: What is the fee for MCA?
+A: (Sample) Approximately Rs. 30,000 to Rs. 38,000 per semester (tuition + academic charges).
+
+Q: What is the fee for M.Sc / M.A. programmes?
+A: (Sample) Approximately Rs. 10,000 to Rs. 20,000 per semester depending on the department and lab requirements.
+
+Q: Are scholarships available?
+A: (Sample) Eligible students may apply for government scholarship schemes (such as National Scholarship Portal / J&K state scholarships) as notified by the university scholarship cell.
+
+Q: How can fees be paid?
+A: (Sample) Fees are normally paid online through the official university payment portal or challan system as specified in the admission/fee notice.

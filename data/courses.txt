@@ -1,0 +1,34 @@
+[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
+Last Updated: 2026-12-13
+Topic: Courses and Departments at Baba Ghulam Shah Badshah University (BGSBU), Rajouri
+
+Undergraduate (UG) Programmes (Sample List):
+- B.Tech in Computer Science & Engineering (4 years)
+- B.Tech in Civil Engineering (4 years)
+- B.Tech in Electrical Engineering (4 years)
+- B.Tech in Electronics & Communication Engineering (4 years)
+- B.Tech in Information Technology & Engineering (4 years)
+- BBA (Bachelor of Business Administration) (3/4 years)
+- BCA (Bachelor of Computer Applications) (3/4 years)
+- B.Sc Nursing (4 years)
+
+Postgraduate (PG) Programmes (Sample List):
+- MBA (Master of Business Administration) (2 years)
+- MCA (Master of Computer Applications) (2 years)
+- M.Sc in Computer Science (2 years)
+- M.Sc in Information Technology (2 years)
+- M.Sc in Botany / Zoology / Biotechnology / Mathematics (2 years)
+- M.A. in English / Economics / Urdu / Arabic / Islamic Studies (2 years)
+
+Doctoral Programmes:
+- Ph.D programmes are offered across selected departments as per university research guidelines.
+
+Major Schools & Departments (Sample List):
+- School of Engineering & Technology (SoET)
+- School of Management Studies
+- School of Mathematical Sciences & Engineering
+- School of Biosciences & Biotechnology
+- School of Islamic Studies & Languages
+- School of Nursing & Biomedical Sciences
+
+Note: Exact seat intake, programme duration (NEP), and eligibility must be confirmed from the latest BGSBU prospectus at https://www.bgsbu.ac.in.

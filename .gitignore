@@ -1,0 +1,19 @@
+# Secret API keys (NEVER commit these to GitHub!)
+.env
+.env.local
+
+# Auto-generated local vector database
+chroma_db/
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

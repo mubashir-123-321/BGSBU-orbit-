@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGSBU Orbit — AI University Assistant</title>
+  <style>
+    /* =====================================================================
+       BGSBU Orbit Theme Colors (Teal & Green)
+       Change these variables anytime to tweak the colors!
+       ===================================================================== */
+    :root {
+      --primary: #0f6b5b;
+      --primary-dark: #0a4d42;
+      --accent: #0d9488;
+      --accent-light: #e6f7f4;
+      --mint-bg: #f1f9f7;
+      --text-dark: #14302b;
+      --text-muted: #52706b;
+      --border: #d2e7e3;
+      --white: #ffffff;
+      --shadow: 0 18px 42px rgba(10, 77, 66, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(15, 107, 91, 0.14), transparent 38%),
+        linear-gradient(160deg, #f4fbf9 0%, #e7f5f2 100%);
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    /* Simple demo backdrop card (shows judges how the widget sits on a website) */
+    .demo-page {
+      max-width: 720px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 12px 30px rgba(15, 107, 91, 0.08);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .demo-page h1 {
+      font-size: 32px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+    }
+
+    .demo-page p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .feature-card {
+      background: var(--mint-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+    }
+
+    .feature-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .open-demo-btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .open-demo-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 107, 91, 0.25);
+    }
+
+    /* =====================================================================
+       Floating Chat Bubble (Bottom Right)
+       ===================================================================== */
+    .chat-launcher {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(10, 77, 66, 0.35);
+      transition: transform 0.2s ease;
+      z-index: 9999;
+    }
+
+    .chat-launcher:hover {
+      transform: scale(1.06);
+    }
+
+    .chat-launcher svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+    }
+
+    /* =====================================================================
+       Chat Window
+       ===================================================================== */
+    .chat-window {
+      position: fixed;
+      right: 24px;
+      bottom: 98px;
+      width: 390px;
+      max-width: calc(100vw - 24px);
+      height: 590px;
+      max-height: calc(100vh - 120px);
+      background: var(--white);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9998;
+      animation: slideUp 0.22s ease;
+    }
+
+    .chat-window.open {
+      display: flex;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Header */
+    .chat-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      color: var(--white);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .bot-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .chat-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .chat-subtitle {
+      font-size: 12px;
+      opacity: 0.92;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: var(--white);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Messages area */
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      background: var(--mint-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 86%;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .msg-row.user .bubble {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-row.bot .bubble {
+      background: var(--white);
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(15, 107, 91, 0.05);
+    }
+
+    .sources {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .source-tag {
+      font-size: 11px;
+      color: var(--primary-dark);
+      background: var(--accent-light);
+      border: 1px solid #bde5de;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .office-fallback-btn {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Typing animation */
+    .typing-dots {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+    }
+
+    .typing-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Quick replies */
+    .quick-replies {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 8px;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-replies::-webkit-scrollbar { display: none; }
+
+    .quick-btn {
+      white-space: nowrap;
+      border: 1px solid #b8dfd8;
+      background: var(--mint-bg);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      background: var(--accent-light);
+    }
+
+    /* Input bar */
+    .chat-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px 12px;
+      background: var(--white);
+      border-top: 1px solid #edf5f3;
+    }
+
+    .chat-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      color: var(--text-dark);
+    }
+
+    .chat-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--white);
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .send-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .office-bar {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #f8fcfb;
+      padding: 6px 10px;
+      border-top: 1px solid #edf5f3;
+    }
+
+    .office-bar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Mobile friendly full-screen sheet */
+    @media (max-width: 520px) {
+      body { padding: 14px; }
+      .demo-page { padding: 24px 18px; }
+      .demo-page h1 { font-size: 26px; }
+
+      .chat-window {
+        right: 8px;
+        left: 8px;
+        bottom: 84px;
+        width: auto;
+        height: calc(100vh - 104px);
+        max-height: none;
+      }
+
+      .chat-launcher {
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Landing Page (represents the BGSBU website where the widget lives) -->
+  <main class="demo-page">
+    <span class="brand-badge">BGSBU Rajouri &bull; AI Prototype</span>
+    <h1>BGSBU Orbit</h1>
+    <p>
+      An AI assistant for <strong>Baba Ghulam Shah Badshah University</strong> that answers
+      student and parent questions using <strong>only official university documents</strong>,
+      shows the source file for every answer, and honestly refers you to the university office
+      when information isn't available.
+    </p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <strong>Official Data Only</strong>
+        Powered by RAG with ChromaDB and Gemini. Never guesses fees or dates.
+      </div>
+      <div class="feature-card">
+        <strong>English, Hindi &amp; Hinglish</strong>
+        Ask naturally in your preferred language and get a matching reply.
+      </div>
+      <div class="feature-card">
+        <strong>Embeddable Widget</strong>
+        Sits as a floating chat bubble on the university website.
+      </div>
+    </div>
+    <button class="open-demo-btn" id="openFromPageBtn">Open BGSBU Orbit Chat</button>
+  </main>
+
+  <!-- Floating Chat Bubble -->
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open BGSBU Orbit chat">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H5.17L4 17.17V4h16v12Z"/>
+    </svg>
+  </button>
+
+  <!-- Chat Window -->
+  <section class="chat-window" id="chatWindow" role="dialog" aria-label="BGSBU Orbit Chat">
+    <header class="chat-header">
+      <div class="chat-header-left">
+        <div class="bot-avatar">BO</div>
+        <div>
+          <div class="chat-title">BGSBU Orbit</div>
+          <div class="chat-subtitle">
+            <span class="status-dot"></span>
+            Official-Data Assistant
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="clearChatBtn" title="Clear conversation" aria-label="Clear conversation">&#8635;</button>
+        <button class="icon-btn" id="closeChatBtn" title="Close chat" aria-label="Close chat">&times;</button>
+      </div>
+    </header>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="quick-replies" id="quickReplies">
+      <button class="quick-btn" data-query="How do I apply for admission?">Admissions</button>
+      <button class="quick-btn" data-query="What is the fee for B.Tech?">Fees</button>
+      <button class="quick-btn" data-query="Which courses are offered at BGSBU?">Courses</button>
+      <button class="quick-btn" data-query="Is hostel available?">Hostel</button>
+      <button class="quick-btn" data-query="What are the university contact details?">Contact</button>
+    </div>
+
+    <form class="chat-input-area" id="chatForm">
+      <input
+        type="text"
+        class="chat-input"
+        id="chatInput"
+        placeholder="Ask in English, Hindi, or Hinglish..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="send-btn" id="sendBtn">Send</button>
+    </form>
+
+    <div class="office-bar">
+      Need official help?
+      <a href="#" id="talkToOfficeLink">Talk to office</a>
+      &bull;
+      <a href="https://www.bgsbu.ac.in" target="_blank" rel="noopener">bgsbu.ac.in</a>
+    </div>
+  </section>
+
+  <script>
+    // =====================================================================
+    // CONFIGURATION
+    // If you open index.html directly or host it on Netlify later,
+    // replace this URL with your backend server URL.
+    // =====================================================================
+    const API_URL =
+      window.location.protocol === "file:"
+        ? "http://127.0.0.1:8000/chat"
+        : `${window.location.origin}/chat`;
+
+    const MAX_HISTORY_TO_SEND = 6;
+
+    const OFFICE_CONTACT_MESSAGE =
+      "BGSBU Office Contact Details:\n" +
+      "• Website: https://www.bgsbu.ac.in\n" +
+      "• Address: Dhanore, Rajouri - 185234, J&K, India\n" +
+      "• Office Hours (sample): Mon–Fri, 9:30 AM – 5:00 PM\n\n" +
+      "Please visit the official 'Contact Us' page on bgsbu.ac.in for the latest verified phone numbers and email addresses.";
+
+    // Elements
+    const chatWindow = document.getElementById("chatWindow");
+    const chatLauncher = document.getElementById("chatLauncher");
+    const openFromPageBtn = document.getElementById("openFromPageBtn");
+    const closeChatBtn = document.getElementById("closeChatBtn");
+    const clearChatBtn = document.getElementById("clearChatBtn");
+    const chatMessages = document.getElementById("chatMessages");
+    const chatForm = document.getElementById("chatForm");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const quickReplies = document.getElementById("quickReplies");
+    const talkToOfficeLink = document.getElementById("talkToOfficeLink");
+
+    // Conversation memory for follow-up questions (e.g. "and for MBA?")
+    let chatHistory = [];
+
+    function openChat() {
+      chatWindow.classList.add("open");
+      chatInput.focus();
+    }
+
+    function toggleChat() {
+      chatWindow.classList.toggle("open");
+      if (chatWindow.classList.contains("open")) {
+        chatInput.focus();
+      }
+    }
+
+    function scrollToBottom() {
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function addMessage(text, role, options = {}) {
+      const row = document.createElement("div");
+      row.className = `msg-row ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+
+      // Show source badges (e.g., fees.txt)
+      if (role === "bot" && Array.isArray(options.sources) && options.sources.length > 0) {
+        const sourcesDiv = document.createElement("div");
+        sourcesDiv.className = "sources";
+        options.sources.forEach((src) => {
+          const tag = document.createElement("span");
+          tag.className = "source-tag";
+          tag.textContent = `Source: ${src}`;
+          sourcesDiv.appendChild(tag);
+        });
+        row.appendChild(sourcesDiv);
+      }
+
+      // Show "Talk to office" button when the bot honestly says it doesn't know
+      if (role === "bot" && options.showOfficeButton) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "office-fallback-btn";
+        btn.textContent = "Talk to office";
+        btn.addEventListener("click", showOfficeDetails);
+        row.appendChild(btn);
+      }
+
+      chatMessages.appendChild(row);
+      scrollToBottom();
+    }
+
+    function showTypingIndicator() {
+      const row = document.createElement("div");
+      row.className = "msg-row bot";
+      row.id = "typingIndicator";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.innerHTML = '<div class="typing-dots"><span></span><span></span><span></span></div>';
+
+      row.appendChild(bubble);
+      chatMessages.appendChild(row);
+      scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+      const el = document.getElementById("typingIndicator");
+      if (el) el.remove();
+    }
+
+    function showWelcomeMessage() {
+      chatMessages.innerHTML = "";
+      chatHistory = [];
+      addMessage(
+        "Hello! I am BGSBU Orbit, your assistant for Baba Ghulam Shah Badshah University.\n\n" +
+        "Ask me about admissions, courses, fees, hostel, exams, or contacts in English, Hindi, or Hinglish!",
+        "bot"
+      );
+    }
+
+    function showOfficeDetails(event) {
+      if (event) event.preventDefault();
+      openChat();
+      addMessage(OFFICE_CONTACT_MESSAGE, "bot", { sources: ["contacts.txt"] });
+    }
+
+    async function sendMessage(text) {
+      const cleanText = text.trim();
+      if (!cleanText) return;
+
+      openChat();
+      addMessage(cleanText, "user");
+      chatInput.value = "";
+      sendBtn.disabled = true;
+      showTypingIndicator();
+
+      const historyToSend = chatHistory.slice(-MAX_HISTORY_TO_SEND);
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: cleanText,
+            history: historyToSend,
+          }),
+        });
+
+        removeTypingIndicator();
+
+        if (!response.ok) {
+          let errText = "Something went wrong on the server.";
+          try {
+            const errData = await response.json();
+            if (errData.detail) errText = errData.detail;
+          } catch (_) {}
+          addMessage(errText, "bot", { showOfficeButton: true });
+          return;
+        }
+
+        const data = await response.json();
+        const answer = data.answer || "Sorry, I could not generate a reply.";
+        const sources = data.sources || [];
+        const found = data.found !== false;
+
+        addMessage(answer, "bot", {
+          sources,
+          showOfficeButton: !found,
+        });
+
+        // Save messages to short memory for follow-up questions
+        chatHistory.push({ role: "user", content: cleanText });
+        chatHistory.push({ role: "assistant", content: answer });
+      } catch (error) {
+        removeTypingIndicator();
+        addMessage(
+          "I cannot connect to the backend server right now. " +
+          "Please make sure the Python FastAPI server is running (uvicorn main:app --reload).",
+          "bot",
+          { showOfficeButton: true }
+        );
+      } finally {
+        sendBtn.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    // Event listeners
+    chatLauncher.addEventListener("click", toggleChat);
+    openFromPageBtn.addEventListener("click", openChat);
+    closeChatBtn.addEventListener("click", () => chatWindow.classList.remove("open"));
+    clearChatBtn.addEventListener("click", showWelcomeMessage);
+    talkToOfficeLink.addEventListener("click", showOfficeDetails);
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(chatInput.value);
+    });
+
+    quickReplies.addEventListener("click", (e) => {
+      const btn = e.target.closest(".quick-btn");
+      if (!btn) return;
+      sendMessage(btn.dataset.query);
+    });
+
+    // Show welcome message when page loads
+    showWelcomeMessage();
+  </script>
+</body>
+</html>
