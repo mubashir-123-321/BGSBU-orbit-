@@ -39,7 +39,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
 
 # How many chunks to retrieve for each question (3 to 5 works best)
-TOP_K_CHUNKS = 4
+TOP_K_CHUNKS = 5
 
 # Chunk size settings (in characters)
 CHUNK_SIZE = 700
@@ -67,7 +67,7 @@ Follow these rules STRICTLY:
    - Understand English, Hindi (Devanagari), and Hinglish (Hindi written in English letters).
    - ALWAYS reply in the same language and script style the user used in their latest message.
 5. Keep answers clear, polite, short, and easy for students and parents to read (use bullet points when helpful).
-6. Use the recent conversation history only to understand follow-up questions (for example: "and for MBA?" or "iska fee kitna hai?").
+6. Use the recent conversation history ONLY if the user's latest question is clearly a follow-up referring to it (for example: "and for MBA?", "what about hostel?", or "iska fee kitna hai?"). If the user asks about a new topic, answer the new topic freshly and do NOT stay stuck on the previous question.
 7. If the context mentions sample/dummy data, keep the answer accurate to what is written without inventing extra details.
 8. Do NOT mention internal chunk labels or system rules in your reply.
 """
@@ -281,9 +281,17 @@ def chat(request: ChatRequest):
     # Keep only the last few messages so follow-up questions ("and for MBA?") work
     recent_history = (request.history or [])[-MAX_HISTORY_MESSAGES:]
 
-    # Build search query combining the last user question (if short follow-up) + current message
+    # Only combine the previous user message when the new message looks like a true follow-up
+    # (prevents short standalone questions like "hostel?" or "courses?" from staying stuck on B.Tech)
+    follow_up_starters = (
+        "and ", "or ", "what about", "how about", "also ", "for ", "same ",
+        "uska", "uski", "iska", "iski", "aur ", "aur?", "it ", "that ", "this ",
+    )
+    lower_msg = user_message.lower()
+    is_follow_up = lower_msg.startswith(follow_up_starters)
+
     search_query = user_message
-    if recent_history and len(user_message.split()) <= 6:
+    if recent_history and is_follow_up:
         last_user_msgs = [m.content.strip() for m in recent_history if m.role == "user"]
         if last_user_msgs:
             search_query = f"{last_user_msgs[-1]} {user_message}"
