@@ -1,23 +1,23 @@
-[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
 Last Updated: 2026-12-13
-Topic: Fee Structure (Sample / Dummy Figures Only)
+Sources: Public university fee references (APPROXIMATE — confirm exact current notification on https://www.bgsbu.ac.in before publishing)
+Topic: Approximate Fee Structure at BGSBU, Rajouri
 
-IMPORTANT: The amounts below are DUMMY numbers for hackathon testing only. Replace them with the official fee notification from https://www.bgsbu.ac.in before real use.
+IMPORTANT: The amounts below are approximate public estimates. Exact semester-wise fees, self-supporting category fees, and exam charges may vary by session. Always verify the latest official fee notice at https://www.bgsbu.ac.in or https://bgsbuadmission.samarth.edu.in/.
 
-Q: What is the fee for B.Tech?
-A: (Sample) Approximately Rs. 45,000 to Rs. 55,000 per semester (tuition + academic charges). Examination and hostel fees are separate.
+Q: What is the approximate fee for B.Tech?
+A: Approximately Rs. 59,000 per year (~Rs. 2,36,000 total for the 4-year programme, or roughly ~Rs. 30,000 per semester), excluding optional hostel and one-time charges.
 
-Q: What is the fee for MBA?
-A: (Sample) Approximately Rs. 35,000 to Rs. 45,000 per semester (tuition + academic charges). Examination and hostel fees are separate.
+Q: What is the approximate fee for MBA?
+A: Approximately Rs. 45,500 per year (~Rs. 91,000 to Rs. 1,00,000 total for the 2-year programme, or roughly ~Rs. 22,750 per semester).
 
-Q: What is the fee for MCA?
-A: (Sample) Approximately Rs. 30,000 to Rs. 38,000 per semester (tuition + academic charges).
+Q: What is the approximate fee for MCA?
+A: Approximately Rs. 45,500 to Rs. 59,000 per year (~Rs. 1,18,000 total for the regular 2-year programme, or roughly ~Rs. 23,000 to Rs. 30,000 per semester).
 
-Q: What is the fee for M.Sc / M.A. programmes?
-A: (Sample) Approximately Rs. 10,000 to Rs. 20,000 per semester depending on the department and lab requirements.
+Q: What is the approximate fee for M.Sc. programmes?
+A: Ranges roughly between Rs. 91,000 and Rs. 1,18,000 total for the 2-year programme (~Rs. 45,500 per year / ~Rs. 22,750 per semester for standard science subjects; specialized lab tracks may differ).
 
-Q: Are scholarships available?
-A: (Sample) Eligible students may apply for government scholarship schemes (such as National Scholarship Portal / J&K state scholarships) as notified by the university scholarship cell.
+Q: What is the approximate application/registration fee?
+A: Typically around Rs. 600 when applying through the centralized BGSBU Samarth admission portal. Verify the exact fee for your category on https://bgsbuadmission.samarth.edu.in/.
 
-Q: How can fees be paid?
-A: (Sample) Fees are normally paid online through the official university payment portal or challan system as specified in the admission/fee notice.
+Q: What is the approximate hostel fee?
+A: Around Rs. 20,000 per year for accommodation (excluding mess charges; varies by room type such as single, double, or triple sharing). Confirm the latest official hostel fee notice with the Provost/Warden office.

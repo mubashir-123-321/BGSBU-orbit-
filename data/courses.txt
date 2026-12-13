@@ -1,34 +1,40 @@
-[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
 Last Updated: 2026-12-13
-Topic: Courses and Departments at Baba Ghulam Shah Badshah University (BGSBU), Rajouri
+Sources: https://www.bgsbu.ac.in, https://bgsbuadmission.samarth.edu.in/, CUET/NTA public listing
+Topic: Courses, Schools & Programmes at Baba Ghulam Shah Badshah University (BGSBU), Rajouri
 
-Undergraduate (UG) Programmes (Sample List):
-- B.Tech in Computer Science & Engineering (4 years)
-- B.Tech in Civil Engineering (4 years)
-- B.Tech in Electrical Engineering (4 years)
-- B.Tech in Electronics & Communication Engineering (4 years)
-- B.Tech in Information Technology & Engineering (4 years)
-- BBA (Bachelor of Business Administration) (3/4 years)
-- BCA (Bachelor of Computer Applications) (3/4 years)
-- B.Sc Nursing (4 years)
+Undergraduate (UG) Programmes:
+- B.Tech (Faculty of Engineering & Technology):
+  * Civil Engineering
+  * Computer Science & Engineering
+  * Electrical Engineering
+  * Electronics & Communication Engineering
+  * Information Technology
+- BBA (Bachelor of Business Administration)
+- B.Voc. in Travel and Tourism Management
+- B.A. (Hons) in Arabic
+- B.Ed. (Bachelor of Education)
+- Engineering and non-engineering Diploma programmes (verify current session offerings on https://www.bgsbu.ac.in)
 
-Postgraduate (PG) Programmes (Sample List):
-- MBA (Master of Business Administration) (2 years)
-- MCA (Master of Computer Applications) (2 years)
-- M.Sc in Computer Science (2 years)
-- M.Sc in Information Technology (2 years)
-- M.Sc in Botany / Zoology / Biotechnology / Mathematics (2 years)
-- M.A. in English / Economics / Urdu / Arabic / Islamic Studies (2 years)
+Postgraduate (PG) Programmes:
+- Management:
+  * MBA (General)
+  * MBA in Tourism and Hospitality Management
+- Computer Applications & IT:
+  * MCA (Master of Computer Applications)
+  * M.Sc. in Information Technology
+- Sciences & Biosciences:
+  * M.Sc. in Mathematics
+  * M.Sc. in Physics
+  * M.Sc. in Biotechnology
+  * M.Sc. in Microbiology
+  * M.Sc. in Botany
+  * M.Sc. in Zoology
+  * M.Sc. in Environmental Science
+- Arts, Humanities, Languages & Education:
+  * M.A. in Arabic, English, Urdu, Persian, Hindi, Economics, Islamic Studies, Education
+  * M.Ed. (Master of Education)
 
-Doctoral Programmes:
-- Ph.D programmes are offered across selected departments as per university research guidelines.
+Doctoral / Research Programmes:
+- Ph.D. programmes are offered across core departments including English, Information Technology, Management Studies, Biotechnology, Applied Mathematics, and language departments.
 
-Major Schools & Departments (Sample List):
-- School of Engineering & Technology (SoET)
-- School of Management Studies
-- School of Mathematical Sciences & Engineering
-- School of Biosciences & Biotechnology
-- School of Islamic Studies & Languages
-- School of Nursing & Biomedical Sciences
-
-Note: Exact seat intake, programme duration (NEP), and eligibility must be confirmed from the latest BGSBU prospectus at https://www.bgsbu.ac.in.
+Note: Always confirm the latest active course list, seat intake, and NEP duration rules on https://bgsbuadmission.samarth.edu.in/ or https://www.bgsbu.ac.in.

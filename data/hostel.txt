@@ -1,18 +1,28 @@
-[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
 Last Updated: 2026-12-13
-Topic: Hostel & Campus Facilities at BGSBU, Rajouri
+Sources: Public BGSBU campus & hostel information (verify current allotment rules with the Hostel Office / https://www.bgsbu.ac.in)
+Topic: Hostel Accommodation & Campus Facilities at BGSBU, Rajouri
 
 Q: Is hostel accommodation available at BGSBU?
-A: (Sample) Yes, separate hostel facilities are available on campus for boys and girls, subject to seat availability and merit/distance criteria.
+A: Yes. BGSBU provides separate on-campus residential hostels for boys and girls.
 
-Q: What is the hostel fee?
-A: (Sample dummy figure) Approximately Rs. 12,000 to Rs. 18,000 per year for accommodation. Mess charges are billed separately based on actual monthly expenses.
+Q: What facilities are in the Boys' Hostel?
+A: Furnished, ventilated rooms with a computer room and internet connectivity, 24-hour power supply, common rooms with indoor games, purified drinking water coolers, canteen services, and a hygienic mess.
 
-Q: What facilities are provided in the hostel?
-A: (Sample) Basic facilities typically include furnished rooms, mess/dining hall, drinking water, electricity backup, reading room, and campus security.
+Q: What facilities are in the Girls' Hostel?
+A: Residential spaces including Fatima Zahara Hall for Girls, which accommodates full-time postgraduate students and research scholars in a secure campus environment.
 
-Q: How do I apply for a hostel seat?
-A: (Sample) After confirming admission, students can submit the hostel application form to the Provost / Warden office along with their admission receipt and ID proof.
+Q: Who manages hostel administration and allotment?
+A: Individual residential blocks are managed by designated Wardens working under the Chief Warden / Provost. Seat allotment is done via formal hostel admission forms reviewed by the Hostel Allotment Committee.
 
-Q: Does the campus have a library?
-A: (Sample) Yes, the university has a Central Library providing textbooks, reference books, journals, and study spaces for students and faculty.
+Q: What is the approximate hostel fee?
+A: Approximately Rs. 20,000 per year for accommodation (mess charges are separate and depend on actual usage; room charges vary by sharing type). Confirm exact fees with the official BGSBU hostel notice.
+
+Q: Does BGSBU have a library?
+A: Yes. The Central Library holds textbooks, reference books, research journals, periodicals, daily newspapers, and digital e-resources for students and scholars.
+
+Q: What other campus facilities are available?
+A: - ICT & computer labs with high-speed internet
+- 24/7 on-campus medical/hospital care
+- Sports grounds, indoor games, gymnasium, synthetic athletic track, and tennis courts
+- University bus services connecting the campus with nearby towns
+- On-campus banking services, canteens, guest houses, and shops

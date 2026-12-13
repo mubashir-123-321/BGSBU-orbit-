@@ -1,18 +1,15 @@
-[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
 Last Updated: 2026-12-13
-Topic: Examinations & Notices (Sample / Dummy Data)
+Sources: https://www.bgsbu.ac.in (Office of the Controller of Examinations)
+Topic: Examinations, Results, Date Sheets & Notices at BGSBU
 
-Q: When are semester exams held?
-A: (Sample) Odd semester examinations are generally held around December–January and even semester examinations around May–June. Check the official date sheet on https://www.bgsbu.ac.in.
+Q: Where can I check BGSBU exam results, date sheets, and official notices?
+A: Visit the official website https://www.bgsbu.ac.in and open the "Notifications" or "Quick Links / University Results" section on the homepage. You can view and download PDF notifications issued by the Office of the Controller of Examinations for Date Sheets, Theory/Lab Examination Schedules, and Regular/Backlog Semester Results.
 
-Q: Where can I check exam results and date sheets?
-A: (Sample) Official date sheets, exam notifications, and results are published on the Examination section of the official university website: https://www.bgsbu.ac.in.
+Q: Who handles examinations at BGSBU?
+A: The Office of the Controller of Examinations (CoE).
+- Phone: 01962-241007
+- Controller of Examinations Email: coe@bgsbu.ac.in
+- Deputy Controller of Examinations Email: dcexam@bgsbu.ac.in
 
-Q: What is the minimum attendance requirement to appear in exams?
-A: (Sample) Students are generally required to maintain at least 75% attendance in each subject to be eligible to appear in end-semester examinations, as per university regulations.
-
-Q: How do I apply for re-evaluation or backlog exams?
-A: (Sample) Students can submit the re-evaluation or backlog examination form within the deadline announced by the Controller of Examinations notice on the university website.
-
-Q: Where are the latest notices posted?
-A: (Sample) All official academic, admission, hostel, and examination notices are published on the Notice Board / Updates section of https://www.bgsbu.ac.in.
+Q: Do you have today's live date sheets or specific semester exam dates?
+A: Live date sheets and notice PDFs change frequently and are NOT stored here in real time. Please check the Notifications section at https://www.bgsbu.ac.in or contact the Controller of Examinations office directly for the latest official schedule.

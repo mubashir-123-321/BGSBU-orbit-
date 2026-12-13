@@ -1,19 +1,24 @@
-[SAMPLE DATA FOR TESTING - Replace with official info from https://www.bgsbu.ac.in]
 Last Updated: 2026-12-13
-Topic: University Contact Details & Office Hours
+Sources: https://www.bgsbu.ac.in, https://poonch.nic.in, public BGSBU office directory (verify before official launch)
+Topic: Official Contact Details for Baba Ghulam Shah Badshah University (BGSBU), Rajouri
 
 University Name: Baba Ghulam Shah Badshah University (BGSBU)
-Address: Dhanore, Rajouri - 185234, Jammu & Kashmir, India
+Address: Rajouri, Jammu and Kashmir - 185234, India
 Official Website: https://www.bgsbu.ac.in
+Admissions Portal: https://bgsbuadmission.samarth.edu.in/
 
-Office Contacts (SAMPLE PLACEHOLDERS - Verify exact phone/emails on bgsbu.ac.in):
-- General Enquiry / Admission Office: Refer to the "Contact Us" page at https://www.bgsbu.ac.in
-- Registrar Office: Refer to https://www.bgsbu.ac.in
-- Controller of Examinations: Refer to https://www.bgsbu.ac.in
-- Sample Helpline Phone: +91-1962-XXXXXX (Replace with official number)
-- Sample Official Email: info@bgsbu.ac.in (Verify on official website before publishing)
+General University Contacts:
+- Phone: +91-1962-241002
+- Email: university@bgsbu.ac.in / info@bgsbu.ac.in
 
-Office Hours (Sample):
-- Monday to Friday: 9:30 AM to 5:00 PM (closed on weekends and university/public holidays)
+Registrar Office:
+- Phone: 01962-295391
+- Email: registrar@bgsbu.ac.in
+- Deputy Registrar: 9419170266 (Email: drestab@bgsbu.ac.in)
 
-Note: If you need official confirmation on fees, admissions, results, or documents, please contact the university office directly or visit https://www.bgsbu.ac.in.
+Examination Section / Controller of Examinations:
+- Controller of Examinations (CoE) Phone: 01962-241007
+- Controller of Examinations Email: coe@bgsbu.ac.in
+- Deputy Controller of Examinations Email: dcexam@bgsbu.ac.in
+
+Note: Please verify the latest phone extensions and office hours on https://www.bgsbu.ac.in if a number is unreachable.
