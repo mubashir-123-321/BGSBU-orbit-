@@ -36,7 +36,7 @@ COLLECTION_NAME = "bgsbu_orbit_docs"
 load_dotenv(BASE_DIR / ".env")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-4-hydrogen").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
 
 # How many chunks to retrieve for each question (3 to 5 works best)
 TOP_K_CHUNKS = 5
@@ -173,7 +173,7 @@ def get_gemini_client() -> genai.Client:
                 "real GEMINI_API_KEY from Google AI Studio, then restart the server."
             ),
         )
-    return genai.Client(api_key=api_key)
+    return genai.Client(api_key=api_key, http_options={"timeout": 20000})
 
 
 # ---------------------------------------------------------------------------
