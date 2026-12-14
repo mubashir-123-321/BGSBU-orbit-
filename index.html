@@ -6,165 +6,401 @@
   <title>BGSBU Orbit — AI University Assistant</title>
   <style>
     /* =====================================================================
-       BGSBU Orbit Theme Colors (Teal & Green)
-       Change these variables anytime to tweak the colors!
+       BGSBU Orbit — Midnight Navy & Sky-Blue AI Theme
+       Inspired by modern dark AI assistant interfaces.
        ===================================================================== */
     :root {
-      --primary: #0f6b5b;
-      --primary-dark: #0a4d42;
-      --accent: #0d9488;
-      --accent-light: #e6f7f4;
-      --mint-bg: #f1f9f7;
-      --text-dark: #14302b;
-      --text-muted: #52706b;
-      --border: #d2e7e3;
+      --bg-deep: #060d1c;
+      --bg-surface: #0c172b;
+      --bg-card: #152338;
+      --bg-card-hover: #1d304d;
+      --bg-bubble-bot: #192638;
+      --bg-bubble-user: #a8c7ff;
+      --text-on-user: #071120;
+      --text-primary: #f4f7fc;
+      --text-secondary: #9ab0ce;
+      --text-muted: #6f87a8;
+      --accent-blue: #2563eb;
+      --accent-royal: #1d4ed8;
+      --accent-sky: #a8c7ff;
+      --border-subtle: rgba(168, 199, 255, 0.14);
+      --border-soft: rgba(255, 255, 255, 0.08);
       --white: #ffffff;
-      --shadow: 0 18px 42px rgba(10, 77, 66, 0.22);
+      --shadow-lg: 0 28px 64px rgba(0, 0, 0, 0.62);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Noto Sans", sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(13, 148, 136, 0.14), transparent 36%),
-        radial-gradient(circle at 88% 82%, rgba(15, 107, 91, 0.14), transparent 38%),
-        linear-gradient(160deg, #f4fbf9 0%, #e7f5f2 100%);
-      color: var(--text-dark);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 22% 72%, rgba(37, 99, 235, 0.36) 0%, transparent 45%),
+        radial-gradient(circle at 80% 18%, rgba(29, 78, 216, 0.25) 0%, transparent 40%),
+        radial-gradient(rgba(168, 199, 255, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-    }
-
-    /* Simple demo backdrop card (shows judges how the widget sits on a website) */
-    .demo-page {
-      max-width: 720px;
-      width: 100%;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 32px;
-      box-shadow: 0 12px 30px rgba(15, 107, 91, 0.08);
-    }
-
-    .brand-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--accent-light);
-      color: var(--primary-dark);
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .demo-page h1 {
-      font-size: 32px;
-      line-height: 1.2;
-      margin-bottom: 10px;
-      color: var(--primary-dark);
-    }
-
-    .demo-page p {
-      color: var(--text-muted);
-      font-size: 16px;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .feature-card {
-      background: var(--mint-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 14px;
-    }
-
-    .feature-card strong {
-      display: block;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .open-demo-btn {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: var(--white);
-      border: none;
-      border-radius: 12px;
-      padding: 12px 22px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .open-demo-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(15, 107, 91, 0.25);
+      padding: 28px 20px;
+      overflow-x: hidden;
     }
 
     /* =====================================================================
-       Floating Chat Bubble (Bottom Right)
+       Landing Hero Page (mirrors the bold dark AI showcase screen)
+       ===================================================================== */
+    .hero-shell {
+      max-width: 960px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(21, 35, 56, 0.85);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-sky);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 5.2vw, 60px);
+      line-height: 1.07;
+      font-weight: 700;
+      letter-spacing: -1.2px;
+      color: var(--white);
+    }
+
+    .highlight-pill {
+      display: inline-block;
+      background: var(--accent-sky);
+      color: var(--text-on-user);
+      padding: 0 16px 4px;
+      border-radius: 999px;
+      line-height: 1.06;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 480px;
+    }
+
+    /* Tilted Floating Topic Chips (clickable — opens chat directly!) */
+    .chip-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 490px;
+      margin-top: 2px;
+    }
+
+    .topic-chip {
+      border: 1px solid rgba(168, 199, 255, 0.2);
+      background: rgba(21, 35, 56, 0.9);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .topic-chip.tint {
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(168, 199, 255, 0.36);
+      color: #dbeafe;
+    }
+
+    .topic-chip:nth-child(odd) { transform: rotate(-2.5deg); }
+    .topic-chip:nth-child(even) { transform: rotate(2deg); }
+
+    .topic-chip:hover {
+      transform: rotate(0deg) translateY(-2px);
+      background: var(--accent-royal);
+      border-color: var(--accent-sky);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .cta-white {
+      background: var(--white);
+      color: var(--text-on-user);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .cta-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.32);
+    }
+
+    .cta-ghost {
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      transition: background 0.15s ease;
+    }
+
+    .cta-ghost:hover {
+      background: rgba(168, 199, 255, 0.08);
+    }
+
+    /* Right side preview card (mirrors the home/grid screen) */
+    .hero-right {
+      background: linear-gradient(180deg, rgba(16, 29, 51, 0.94), rgba(9, 17, 33, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mini-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mini-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #60a5fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--white);
+    }
+
+    .mini-user-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .mini-user-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .mini-bell {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Blue dotted banner card */
+    .orbit-banner {
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      background-color: #10328f;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(168, 199, 255, 0.25), transparent 62%),
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 8px 8px;
+      border: 1px solid rgba(168, 199, 255, 0.24);
+    }
+
+    .orbit-banner h3 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .orbit-banner button {
+      background: var(--white);
+      color: var(--text-on-user);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .section-row button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .option-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      color: var(--white);
+    }
+
+    .option-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(168, 199, 255, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .option-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(168, 199, 255, 0.12);
+      color: var(--accent-sky);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .option-card strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .option-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    /* =====================================================================
+       Floating Chat Bubble (Bottom Right — Embeddable on bgsbu.ac.in)
        ===================================================================== */
     .chat-launcher {
       position: fixed;
       right: 24px;
       bottom: 24px;
-      width: 62px;
-      height: 62px;
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      border: none;
-      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
-      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: var(--white);
+      color: var(--text-on-user);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 26px rgba(10, 77, 66, 0.35);
-      transition: transform 0.2s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(37, 99, 235, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       z-index: 9999;
     }
 
     .chat-launcher:hover {
       transform: scale(1.06);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(37, 99, 235, 0.32);
     }
 
     .chat-launcher svg {
-      width: 28px;
-      height: 28px;
-      fill: currentColor;
+      width: 26px;
+      height: 26px;
     }
 
     /* =====================================================================
-       Chat Window
+       Dark Chat Window (mirrors the left phone screen)
        ===================================================================== */
     .chat-window {
       position: fixed;
       right: 24px;
       bottom: 98px;
-      width: 390px;
-      max-width: calc(100vw - 24px);
-      height: 590px;
-      max-height: calc(100vh - 120px);
-      background: var(--white);
-      border-radius: 20px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      width: 400px;
+      max-width: calc(100vw - 20px);
+      height: 640px;
+      max-height: calc(100vh - 116px);
+      background: var(--bg-surface);
+      border-radius: 28px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -177,94 +413,81 @@
     }
 
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      from { opacity: 0; transform: translateY(18px) scale(0.97); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* Header */
     .chat-header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
-      color: var(--white);
-      padding: 15px 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      background: rgba(12, 23, 43, 0.96);
+      border-bottom: 1px solid var(--border-soft);
     }
 
-    .chat-header-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .bot-avatar {
-      width: 38px;
-      height: 38px;
+    .header-icon-btn {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
       font-size: 16px;
+      transition: background 0.15s ease;
+    }
+
+    .header-icon-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .chat-header-center {
+      text-align: center;
+      flex: 1;
+      min-width: 0;
     }
 
     .chat-title {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.2;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .chat-subtitle {
-      font-size: 12px;
-      opacity: 0.92;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4ade80;
-      display: inline-block;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.16);
-      border: none;
-      color: var(--white);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 15px;
+      font-size: 11px;
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 5px;
+      margin-top: 2px;
     }
 
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
+    .header-right-actions {
+      display: flex;
+      gap: 6px;
     }
 
-    /* Messages area */
+    /* Messages Area */
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 16px 14px;
-      background: var(--mint-bg);
+      padding: 18px 14px 12px;
+      background: var(--bg-deep);
       display: flex;
       flex-direction: column;
       gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #243857 transparent;
     }
 
     .msg-row {
@@ -284,26 +507,28 @@
     }
 
     .bubble {
-      padding: 10px 14px;
-      border-radius: 16px;
-      font-size: 14px;
+      padding: 11px 14px;
+      border-radius: 18px;
+      font-size: 13.5px;
       line-height: 1.5;
       white-space: pre-wrap;
       word-wrap: break-word;
     }
 
+    /* Soft periwinkle-blue user bubble (like reference screenshot) */
     .msg-row.user .bubble {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: var(--white);
-      border-bottom-right-radius: 4px;
+      background: var(--bg-bubble-user);
+      color: var(--text-on-user);
+      font-weight: 500;
+      border-bottom-right-radius: 6px;
     }
 
+    /* Dark slate bot bubble (like reference screenshot) */
     .msg-row.bot .bubble {
-      background: var(--white);
-      color: var(--text-dark);
-      border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-      box-shadow: 0 2px 6px rgba(15, 107, 91, 0.05);
+      background: var(--bg-bubble-bot);
+      color: var(--text-primary);
+      border: 1px solid var(--border-soft);
+      border-bottom-left-radius: 6px;
     }
 
     .sources {
@@ -314,11 +539,11 @@
     }
 
     .source-tag {
-      font-size: 11px;
-      color: var(--primary-dark);
-      background: var(--accent-light);
-      border: 1px solid #bde5de;
-      padding: 2px 8px;
+      font-size: 10.5px;
+      color: var(--accent-sky);
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(168, 199, 255, 0.25);
+      padding: 2px 9px;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -328,14 +553,18 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      border-radius: 10px;
-      padding: 6px 10px;
+      background: rgba(168, 199, 255, 0.14);
+      color: var(--accent-sky);
+      border: 1px solid rgba(168, 199, 255, 0.32);
+      border-radius: 999px;
+      padding: 6px 13px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .office-fallback-btn:hover {
+      background: rgba(37, 99, 235, 0.3);
     }
 
     /* Typing animation */
@@ -349,7 +578,7 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--accent-sky);
       animation: bounce 1.2s infinite ease-in-out;
     }
 
@@ -357,17 +586,17 @@
     .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
 
     @keyframes bounce {
-      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
       40% { transform: translateY(-5px); opacity: 1; }
     }
 
-    /* Quick replies */
+    /* Quick replies strip */
     .quick-replies {
       display: flex;
       gap: 6px;
-      padding: 10px 12px 8px;
-      background: var(--white);
-      border-top: 1px solid var(--border);
+      padding: 10px 12px 6px;
+      background: var(--bg-deep);
+      border-top: 1px solid var(--border-soft);
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -376,58 +605,87 @@
 
     .quick-btn {
       white-space: nowrap;
-      border: 1px solid #b8dfd8;
-      background: var(--mint-bg);
-      color: var(--primary-dark);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
       font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
+      font-weight: 500;
+      padding: 7px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .quick-btn:hover {
-      background: var(--accent-light);
+      background: var(--accent-royal);
+      border-color: var(--accent-sky);
     }
 
-    /* Input bar */
+    /* Input Area (pill input + crisp white circular send button) */
     .chat-input-area {
       display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px 10px;
+      background: var(--bg-deep);
+    }
+
+    .input-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
       gap: 8px;
-      padding: 10px 12px 12px;
-      background: var(--white);
-      border-top: 1px solid #edf5f3;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 4px 12px 4px 14px;
+    }
+
+    .input-pill:focus-within {
+      border-color: rgba(168, 199, 255, 0.45);
     }
 
     .chat-input {
       flex: 1;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 14px;
+      border: none;
+      background: transparent;
+      padding: 9px 0;
+      font-size: 13.5px;
       outline: none;
-      color: var(--text-dark);
+      color: var(--text-primary);
     }
 
-    .chat-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    .chat-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .lang-badge {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
     }
 
     .send-btn {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: var(--white);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--text-on-user);
       border: none;
-      border-radius: 12px;
-      padding: 0 16px;
-      font-size: 14px;
-      font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      transform: scale(1.05);
     }
 
     .send-btn:disabled {
-      opacity: 0.55;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -435,30 +693,39 @@
       text-align: center;
       font-size: 11px;
       color: var(--text-muted);
-      background: #f8fcfb;
-      padding: 6px 10px;
-      border-top: 1px solid #edf5f3;
+      background: var(--bg-deep);
+      padding: 0 12px 12px;
     }
 
     .office-bar a {
-      color: var(--primary);
+      color: var(--accent-sky);
       text-decoration: none;
       font-weight: 600;
     }
 
-    /* Mobile friendly full-screen sheet */
+    /* Responsive Mobile Layout */
+    @media (max-width: 820px) {
+      .hero-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .hero-left {
+        align-items: flex-start;
+      }
+    }
+
     @media (max-width: 520px) {
-      body { padding: 14px; }
-      .demo-page { padding: 24px 18px; }
-      .demo-page h1 { font-size: 26px; }
+      body { padding: 18px 14px 96px; }
+      .hero-right { padding: 16px; }
 
       .chat-window {
         right: 8px;
         left: 8px;
         bottom: 84px;
         width: auto;
-        height: calc(100vh - 104px);
+        height: calc(100vh - 100px);
         max-height: none;
+        border-radius: 24px;
       }
 
       .chat-launcher {
@@ -470,79 +737,175 @@
 </head>
 <body>
 
-  <!-- Demo Landing Page (represents the BGSBU website where the widget lives) -->
-  <main class="demo-page">
-    <span class="brand-badge">BGSBU Rajouri &bull; AI Prototype</span>
-    <h1>BGSBU Orbit</h1>
-    <p>
-      An AI assistant for <strong>Baba Ghulam Shah Badshah University</strong> that answers
-      student and parent questions using <strong>only official university documents</strong>,
-      shows the source file for every answer, and honestly refers you to the university office
-      when information isn't available.
-    </p>
-    <div class="feature-grid">
-      <div class="feature-card">
-        <strong>Official Data Only</strong>
-        Powered by RAG with ChromaDB and Gemini. Never guesses fees or dates.
+  <!-- Landing Showcase -->
+  <main class="hero-shell">
+    <section class="hero-left">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        BGSBU Rajouri &bull; Official-Data AI
       </div>
-      <div class="feature-card">
-        <strong>English, Hindi &amp; Hinglish</strong>
-        Ask naturally in your preferred language and get a matching reply.
+
+      <h1 class="hero-title">
+        Let <span class="highlight-pill">Orbit</span><br />
+        take care<br />
+        of campus<br />
+        <span class="highlight-pill">details.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Instant answers for <strong>Baba Ghulam Shah Badshah University</strong> students
+        and parents — strictly from official university data, with source citations,
+        in English, Hindi &amp; Hinglish.
+      </p>
+
+      <div class="chip-cloud">
+        <button class="topic-chip tint" data-query="How do I apply for admission at BGSBU?">Admissions</button>
+        <button class="topic-chip" data-query="What is the fee structure for courses at BGSBU?">Fee structure</button>
+        <button class="topic-chip" data-query="Which courses are offered at BGSBU?">Courses &amp; UG/PG</button>
+        <button class="topic-chip tint" data-query="Is hostel accommodation available at BGSBU?">Hostel &amp; mess</button>
+        <button class="topic-chip" data-query="Where can I check BGSBU exam results and date sheets?">Exam notices</button>
+        <button class="topic-chip tint" data-query="What are the official BGSBU contact details?">Office contacts</button>
+        <button class="topic-chip" data-query="Does BGSBU have a library?">Central library</button>
+        <button class="topic-chip" data-query="hostel ki fees kitni hai?">Hinglish help</button>
       </div>
-      <div class="feature-card">
-        <strong>Embeddable Widget</strong>
-        Sits as a floating chat bubble on the university website.
+
+      <div class="hero-actions">
+        <button class="cta-white" id="openFromPageBtn">Try it now</button>
+        <a class="cta-ghost" href="https://www.bgsbu.ac.in" target="_blank" rel="noopener">Visit bgsbu.ac.in &rarr;</a>
       </div>
-    </div>
-    <button class="open-demo-btn" id="openFromPageBtn">Open BGSBU Orbit Chat</button>
+    </section>
+
+    <!-- Quick Options Hub (mirrors the right phone screen) -->
+    <aside class="hero-right" aria-label="Quick campus options">
+      <div class="mini-topbar">
+        <div class="mini-user">
+          <div class="mini-avatar">BO</div>
+          <div>
+            <div class="mini-user-name">Hello, Student</div>
+            <div class="mini-user-sub">What do you need help with today?</div>
+          </div>
+        </div>
+        <button class="mini-bell" id="officeShortcutBtn" title="Contact office" aria-label="Contact office">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="orbit-banner">
+        <h3>Powered by official<br />university documents</h3>
+        <button id="bannerChatBtn">Open BGSBU Orbit</button>
+      </div>
+
+      <div class="section-row">
+        <span>Choose an option</span>
+        <button id="viewAllBtn">Ask anything</button>
+      </div>
+
+      <div class="option-grid">
+        <button class="option-card" data-query="How do I apply for admission at BGSBU?">
+          <div class="option-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <strong>Admissions</strong>
+          <span>Apply via Samarth portal &amp; eligibility</span>
+        </button>
+
+        <button class="option-card" data-query="What is the fee structure for courses at BGSBU?">
+          <div class="option-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="5" width="20" height="14" rx="3"/>
+              <path d="M2 10h20"/>
+            </svg>
+          </div>
+          <strong>Fees</strong>
+          <span>B.Tech, MBA, MCA, M.Sc. &amp; hostel</span>
+        </button>
+
+        <button class="option-card" data-query="Is hostel accommodation available at BGSBU?">
+          <div class="option-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+              <path d="M9 22V12h6v10"/>
+            </svg>
+          </div>
+          <strong>Hostel</strong>
+          <span>Boys' &amp; Fatima Zahara Hall details</span>
+        </button>
+
+        <button class="option-card" data-query="Which courses are offered at BGSBU?">
+          <div class="option-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <strong>Courses</strong>
+          <span>UG, PG, Diploma &amp; Ph.D. programmes</span>
+        </button>
+      </div>
+    </aside>
   </main>
 
   <!-- Floating Chat Bubble -->
   <button class="chat-launcher" id="chatLauncher" aria-label="Open BGSBU Orbit chat">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H5.17L4 17.17V4h16v12Z"/>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
     </svg>
   </button>
 
   <!-- Chat Window -->
   <section class="chat-window" id="chatWindow" role="dialog" aria-label="BGSBU Orbit Chat">
     <header class="chat-header">
-      <div class="chat-header-left">
-        <div class="bot-avatar">BO</div>
-        <div>
-          <div class="chat-title">BGSBU Orbit</div>
-          <div class="chat-subtitle">
-            <span class="status-dot"></span>
-            Official-Data Assistant
-          </div>
+      <button class="header-icon-btn" id="closeChatBtn" title="Close chat" aria-label="Close chat">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+      </button>
+      <div class="chat-header-center">
+        <div class="chat-title" id="chatHeaderTitle">BGSBU Orbit</div>
+        <div class="chat-subtitle">
+          <span class="brand-dot" style="width:6px;height:6px;"></span>
+          Official-Data Assistant
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="clearChatBtn" title="Clear conversation" aria-label="Clear conversation">&#8635;</button>
-        <button class="icon-btn" id="closeChatBtn" title="Close chat" aria-label="Close chat">&times;</button>
+      <div class="header-right-actions">
+        <button class="header-icon-btn" id="clearChatBtn" title="New conversation" aria-label="New conversation">&#8635;</button>
       </div>
     </header>
 
     <div class="chat-messages" id="chatMessages"></div>
 
     <div class="quick-replies" id="quickReplies">
-      <button class="quick-btn" data-query="How do I apply for admission?">Admissions</button>
+      <button class="quick-btn" data-query="How do I apply for admission at BGSBU?">Admissions</button>
       <button class="quick-btn" data-query="What is the fee structure for courses at BGSBU?">Fees</button>
       <button class="quick-btn" data-query="Which courses are offered at BGSBU?">Courses</button>
-      <button class="quick-btn" data-query="Is hostel available?">Hostel</button>
-      <button class="quick-btn" data-query="What are the university contact details?">Contact</button>
+      <button class="quick-btn" data-query="Is hostel accommodation available at BGSBU?">Hostel</button>
+      <button class="quick-btn" data-query="What are the official BGSBU contact details?">Contact</button>
     </div>
 
     <form class="chat-input-area" id="chatForm">
-      <input
-        type="text"
-        class="chat-input"
-        id="chatInput"
-        placeholder="Ask in English, Hindi, or Hinglish..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" class="send-btn" id="sendBtn">Send</button>
+      <div class="input-pill">
+        <input
+          type="text"
+          class="chat-input"
+          id="chatInput"
+          placeholder="Type a message..."
+          autocomplete="off"
+          required
+        />
+        <span class="lang-badge">&#10022; EN/HI</span>
+      </div>
+      <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"/>
+          <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+        </svg>
+      </button>
     </form>
 
     <div class="office-bar">
@@ -556,8 +919,7 @@
   <script>
     // =====================================================================
     // CONFIGURATION
-    // If you open index.html directly or host it on Netlify later,
-    // replace this URL with your backend server URL.
+    // Automatically talks to http://127.0.0.1:8000/chat when opened locally.
     // =====================================================================
     const API_URL =
       window.location.protocol === "file:"
@@ -580,8 +942,12 @@
     const chatWindow = document.getElementById("chatWindow");
     const chatLauncher = document.getElementById("chatLauncher");
     const openFromPageBtn = document.getElementById("openFromPageBtn");
+    const bannerChatBtn = document.getElementById("bannerChatBtn");
+    const viewAllBtn = document.getElementById("viewAllBtn");
+    const officeShortcutBtn = document.getElementById("officeShortcutBtn");
     const closeChatBtn = document.getElementById("closeChatBtn");
     const clearChatBtn = document.getElementById("clearChatBtn");
+    const chatHeaderTitle = document.getElementById("chatHeaderTitle");
     const chatMessages = document.getElementById("chatMessages");
     const chatForm = document.getElementById("chatForm");
     const chatInput = document.getElementById("chatInput");
@@ -589,7 +955,7 @@
     const quickReplies = document.getElementById("quickReplies");
     const talkToOfficeLink = document.getElementById("talkToOfficeLink");
 
-    // Conversation memory for follow-up questions (e.g. "and for MBA?")
+    // Short conversation memory for follow-up questions (e.g., "and for MBA?")
     let chatHistory = [];
 
     function openChat() {
@@ -617,7 +983,7 @@
       bubble.textContent = text;
       row.appendChild(bubble);
 
-      // Show source badges (e.g., fees.txt)
+      // Show source file badges under bot answers
       if (role === "bot" && Array.isArray(options.sources) && options.sources.length > 0) {
         const sourcesDiv = document.createElement("div");
         sourcesDiv.className = "sources";
@@ -630,7 +996,7 @@
         row.appendChild(sourcesDiv);
       }
 
-      // Show "Talk to office" button when the bot honestly says it doesn't know
+      // Show "Talk to office" button when bot honestly says it doesn't know
       if (role === "bot" && options.showOfficeButton) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -666,9 +1032,10 @@
     function showWelcomeMessage() {
       chatMessages.innerHTML = "";
       chatHistory = [];
+      chatHeaderTitle.textContent = "BGSBU Orbit";
       addMessage(
-        "Hello! I am BGSBU Orbit, your assistant for Baba Ghulam Shah Badshah University.\n\n" +
-        "Ask me about admissions, courses, fees, hostel, exams, or contacts in English, Hindi, or Hinglish!",
+        "Hello! I'm BGSBU Orbit, your assistant for Baba Ghulam Shah Badshah University.\n\n" +
+        "Ask about admissions, courses, fees, hostel, exams, or contacts in English, Hindi, or Hinglish.",
         "bot"
       );
     }
@@ -684,6 +1051,11 @@
       if (!cleanText) return;
 
       openChat();
+      if (chatHistory.length === 0) {
+        chatHeaderTitle.textContent =
+          cleanText.length > 26 ? `${cleanText.slice(0, 26)}…` : cleanText;
+      }
+
       addMessage(cleanText, "user");
       chatInput.value = "";
       sendBtn.disabled = true;
@@ -723,7 +1095,6 @@
           showOfficeButton: !found,
         });
 
-        // Save messages to short memory for follow-up questions
         chatHistory.push({ role: "user", content: cleanText });
         chatHistory.push({ role: "assistant", content: answer });
       } catch (error) {
@@ -743,19 +1114,28 @@
     // Event listeners
     chatLauncher.addEventListener("click", toggleChat);
     openFromPageBtn.addEventListener("click", openChat);
+    bannerChatBtn.addEventListener("click", openChat);
+    viewAllBtn.addEventListener("click", openChat);
+    officeShortcutBtn.addEventListener("click", showOfficeDetails);
     closeChatBtn.addEventListener("click", () => chatWindow.classList.remove("open"));
     clearChatBtn.addEventListener("click", showWelcomeMessage);
     talkToOfficeLink.addEventListener("click", showOfficeDetails);
 
-    chatForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      sendMessage(chatInput.value);
+    // Wire all hero floating chips and 2x2 option cards straight into chat
+    document.querySelectorAll("[data-query]").forEach((btn) => {
+      if (btn.closest("#quickReplies")) return;
+      btn.addEventListener("click", () => sendMessage(btn.dataset.query));
     });
 
     quickReplies.addEventListener("click", (e) => {
       const btn = e.target.closest(".quick-btn");
       if (!btn) return;
       sendMessage(btn.dataset.query);
+    });
+
+    chatForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendMessage(chatInput.value);
     });
 
     // Show welcome message when page loads
